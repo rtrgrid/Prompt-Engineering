@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    container_name: grid-university-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+      - ./data/generated:/app/data/generated
+      - ./artifacts:/app/artifacts
+      - ./credentials:/app/credentials
+    depends_on:
+      - db
+    command: streamlit run app.py --server.address=0.0.0.0 --server.port=8501
+
+  db:
+    image: postgres:16
+    container_name: grid-university-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-synthetic_ai}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

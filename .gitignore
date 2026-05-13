@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+credentials/
+postgres_data/
+.streamlit/
+artifacts/
+data/generated/
